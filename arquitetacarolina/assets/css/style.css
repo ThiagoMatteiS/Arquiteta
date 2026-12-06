@@ -1,0 +1,1136 @@
+/* ==========================================================================
+   Caroline Moresco Garaffa | Arquitetura
+   Folha de estilo principal — CSS puro (sem dependências)
+
+   Sumário
+   01. Variáveis e reset
+   02. Tipografia e utilitários
+   03. Componentes (botões, media, reveal)
+   04. Cabeçalho e navegação
+   05. Hero
+   06. Sobre
+   07. Projetos
+   08. Filosofia
+   09. Contato e formulário
+   10. Rodapé
+   11. Responsivo
+   ========================================================================== */
+
+/* ==========================================================================
+   01. VARIÁVEIS E RESET
+   ========================================================================== */
+:root {
+  /* Cores — ajuste aqui para mudar a identidade do site inteiro */
+  --off-white:   #F9F9F6;   /* fundo principal */
+  --tint:        #F2F1EC;   /* fundo alternado das seções */
+  --graphite:    #2B2B29;   /* texto principal */
+  --graphite-70: #5A5A56;   /* texto secundário */
+  --graphite-40: #94938D;   /* texto de apoio / legendas */
+  --line:        #E2E0D9;   /* linhas e bordas sutis */
+  --sand:        #B9AC9B;   /* bege-fio: detalhes e destaques */
+  --smoke:       #D8D5CD;   /* cinza-fumaça */
+  --white:       #FFFFFF;
+
+  /* Tipografia */
+  --font-display: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+
+  /* Ritmo e medidas */
+  --container: 1280px;
+  --gutter: 2rem;
+  --section-y: clamp(5.5rem, 11vh, 9.5rem);
+  --radius: 2px;
+
+  /* Movimento */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 0.6s;
+
+  --header-h: 84px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  /* compensa o cabeçalho fixo ao navegar por âncoras */
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--off-white);
+  color: var(--graphite);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body.is-locked { overflow: hidden; }
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul { list-style: none; }
+
+::selection { background: var(--sand); color: var(--white); }
+
+/* Foco visível apenas para teclado */
+:focus-visible {
+  outline: 1px solid var(--sand);
+  outline-offset: 4px;
+}
+
+/* Barra de progresso de leitura */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--sand);
+  z-index: 1000;
+  transition: width 0.1s linear;
+}
+
+/* ==========================================================================
+   02. TIPOGRAFIA E UTILITÁRIOS
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section { padding-block: var(--section-y); }
+.section--tint { background-color: var(--tint); }
+
+.section__head { max-width: 720px; margin-bottom: clamp(3rem, 6vw, 4.5rem); }
+.section__head--center { margin-inline: auto; text-align: center; }
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--graphite-40);
+  margin-bottom: 1.25rem;
+}
+
+.section__title {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--graphite);
+}
+
+.section__lead {
+  margin-top: 1.5rem;
+  font-size: 1.0625rem;
+  color: var(--graphite-70);
+  max-width: 58ch;
+}
+
+.section__head--center .section__lead { margin-inline: auto; }
+
+.prose p + p { margin-top: 1.15rem; }
+.prose p { color: var(--graphite-70); max-width: 62ch; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 7vw, 6rem);
+  align-items: center;
+}
+
+.link-underline {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  padding-bottom: 4px;
+  background-image: linear-gradient(var(--sand), var(--sand));
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.45s var(--ease), color 0.3s var(--ease);
+}
+.link-underline:hover { background-size: 40% 1px; color: var(--sand); }
+
+/* ==========================================================================
+   03. COMPONENTES
+   ========================================================================== */
+
+/* --- Botões --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1.15rem 2.25rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  position: relative;
+  /* isolation cria um contexto de empilhamento no proprio botao: sem isso o
+     preenchimento (z-index -1) seria pintado atras do fundo da secao e sumiria */
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.3s var(--ease), border-color 0.45s var(--ease);
+}
+
+/* preenchimento que varre da esquerda para a direita no hover */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* cor fixa por modificador — nunca currentColor, que mudaria junto com o texto */
+  background: var(--graphite);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.btn:hover::before,
+.btn:focus-visible::before { transform: scaleX(1); transform-origin: left; }
+
+/* pequeno atraso na cor do texto: ele so troca quando o fundo ja chegou */
+.btn:hover, .btn:focus-visible { transition-delay: 0.12s; }
+
+.btn__arrow { transition: transform 0.4s var(--ease); display: inline-block; }
+.btn:hover .btn__arrow,
+.btn:focus-visible .btn__arrow { transform: translateX(5px); }
+
+.btn:disabled { pointer-events: none; }
+
+/* Botao claro (sobre imagem): preenche de branco, texto vira grafite */
+.btn--light { color: var(--white); border-color: rgba(255,255,255,0.6); }
+.btn--light::before { background: var(--white); }
+.btn--light:hover,
+.btn--light:focus-visible { color: var(--graphite); border-color: var(--white); }
+
+/* Botao escuro (sobre fundo claro): preenche de grafite, texto vira off-white */
+.btn--dark { color: var(--graphite); border-color: var(--graphite); }
+.btn--dark::before { background: var(--graphite); }
+.btn--dark:hover,
+.btn--dark:focus-visible { color: var(--off-white); border-color: var(--graphite); }
+
+/* --- Media (imagens com placeholder elegante) ---
+   Enquanto a imagem real não existir, o bloco mostra uma textura neutra.
+   Assim o layout nunca "quebra" com ícones de imagem faltando. */
+.media {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--smoke);
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255,255,255,0.45) 0 1px,
+      transparent 1px 14px
+    );
+}
+
+.media::after {
+  content: 'Imagem';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(43,43,41,0.35);
+  pointer-events: none;
+}
+
+.media img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.1s var(--ease-out), opacity 0.4s var(--ease);
+}
+
+/* aplicado pelo onerror do HTML quando o arquivo não existe */
+.media img.is-missing { opacity: 0; }
+
+.media--portrait { aspect-ratio: 4 / 5; }
+.media--tall     { aspect-ratio: 4 / 5; }
+.media--wide     { aspect-ratio: 16 / 10; }
+
+/* --- Animação de entrada ao rolar --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  will-change: opacity, transform;
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+.reveal[data-delay="1"] { transition-delay: 0.1s; }
+.reveal[data-delay="2"] { transition-delay: 0.2s; }
+.reveal[data-delay="3"] { transition-delay: 0.3s; }
+.reveal[data-delay="4"] { transition-delay: 0.4s; }
+
+/* ==========================================================================
+   04. CABEÇALHO E NAVEGAÇÃO
+   ========================================================================== */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 900;
+  transition: background-color 0.5s var(--ease), box-shadow 0.5s var(--ease),
+              padding 0.5s var(--ease), color 0.5s var(--ease);
+  padding-block: 1.5rem;
+  color: var(--white);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* estado após rolar a página (adicionado via JS) */
+.header.is-scrolled {
+  background-color: rgba(249, 249, 246, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 var(--line);
+  padding-block: 1rem;
+  color: var(--graphite);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  white-space: nowrap;
+}
+.logo__name {
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.logo__divider { color: var(--sand); font-weight: 200; }
+.logo__role {
+  font-size: 0.72rem;
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.nav__list { display: flex; gap: 2.75rem; }
+
+.nav__link {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding-block: 0.35rem;
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-out);
+}
+.nav__link:hover::after,
+.nav__link.is-active::after { transform: scaleX(1); transform-origin: left; }
+.nav__link.is-active { color: var(--sand); }
+
+/* Botão hambúrguer (mobile) */
+.burger {
+  display: none;
+  width: 34px;
+  height: 22px;
+  position: relative;
+  z-index: 1001;
+}
+.burger span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transition: transform 0.4s var(--ease), opacity 0.3s var(--ease);
+}
+.burger span:nth-child(1) { top: 6px; }
+.burger span:nth-child(2) { bottom: 6px; }
+
+.burger.is-open span:nth-child(1) { top: 11px; transform: rotate(45deg); }
+.burger.is-open span:nth-child(2) { bottom: 10px; transform: rotate(-45deg); }
+
+/* ==========================================================================
+   05. HERO
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: var(--white);
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  background-color: #3A3A36;
+}
+.hero__media::after { color: rgba(255,255,255,0.35); }
+
+/* Leve reducao de brilho na propria foto. O render tem reflexos estourados
+   (luminancia 1.0) espalhados por toda a largura — vidros iluminados e o sol
+   entre as arvores. Sem isso, nenhum degradê razoavel salva o texto branco. */
+.hero__media img {
+  transform: scale(1.04);
+  filter: brightness(0.80);
+}
+
+/* Vela sobre a foto.
+   O degradê anterior clareava no meio (alfa 0.21 aos 40%) — justamente onde
+   o titulo fica — e so escurecia topo e base. Agora a faixa do texto e a mais
+   protegida, com variacao pequena entre as paradas para nao criar uma borda
+   visivel: a transicao fica continua de cima a baixo. */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(180deg,
+      rgba(14,14,12,0.62) 0%,
+      rgba(14,14,12,0.62) 14%,
+      rgba(14,14,12,0.60) 30%,
+      rgba(14,14,12,0.58) 50%,
+      rgba(14,14,12,0.56) 70%,
+      rgba(14,14,12,0.58) 85%,
+      rgba(14,14,12,0.68) 100%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 3;
+  padding-top: var(--header-h);
+  max-width: 980px;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  /* branco cheio: em 80% este era o texto de pior contraste do hero,
+     por ser pequeno e ter o mesmo minimo exigido de um paragrafo */
+  color: var(--white);
+  margin-bottom: 1.75rem;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: clamp(2.2rem, 5.6vw, 4.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+.hero__title em {
+  font-style: normal;
+  color: #EDE7DE;
+  /* leve destaque no trecho final da frase */
+}
+
+.hero__text {
+  margin-top: 1.75rem;
+  max-width: 48ch;
+  font-size: 1.0625rem;
+  color: rgba(255,255,255,0.85);
+}
+
+.hero .btn { margin-top: 2.75rem; }
+
+/* Sombra larga e de baixa opacidade nos textos do hero. Nao aparece como
+   sombra — cria um halo escuro em volta de cada letra, que e o que segura a
+   leitura quando uma palavra cai bem em cima de um reflexo estourado.
+   Resolve os pixels claros isolados sem precisar escurecer a foto inteira. */
+.hero__eyebrow,
+.hero__title,
+.hero__text { text-shadow: 0 1px 20px rgba(10,10,8,0.55); }
+
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 2.5rem;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 1px;
+  height: 64px;
+  overflow: hidden;
+}
+.hero__scroll-line {
+  display: block;
+  width: 1px;
+  height: 100%;
+  background: rgba(255,255,255,0.55);
+  animation: scrollLine 2.4s var(--ease) infinite;
+}
+@keyframes scrollLine {
+  0%   { transform: translateY(-100%); }
+  50%  { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+/* ==========================================================================
+   06. SOBRE
+   ========================================================================== */
+.sobre__media { position: relative; }
+
+.sobre__media::before {
+  /* moldura deslocada, detalhe sutil em bege-fio */
+  content: '';
+  position: absolute;
+  top: 1.5rem; left: -1.5rem;
+  width: 100%; height: 100%;
+  border: 1px solid var(--sand);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.sobre__caption {
+  display: block;
+  margin-top: 1.1rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--graphite-40);
+}
+
+.sobre__media:hover .media img { transform: scale(1.03); }
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem 3.5rem;
+  margin-block: 2.75rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--line);
+}
+.stats__item { display: flex; flex-direction: column; gap: 0.3rem; }
+.stats__item strong {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 200;
+  line-height: 1;
+  color: var(--graphite);
+}
+.stats__item span {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--graphite-40);
+}
+
+/* ==========================================================================
+   07. PROJETOS
+   ========================================================================== */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-bottom: 3rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.filters__btn {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--graphite-40);
+  padding-bottom: 0.35rem;
+  position: relative;
+  transition: color 0.35s var(--ease);
+}
+.filters__btn::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -1.3rem;
+  width: 100%; height: 1px;
+  background: var(--graphite);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out);
+}
+.filters__btn:hover { color: var(--graphite); }
+.filters__btn.is-active { color: var(--graphite); }
+.filters__btn.is-active::after { transform: scaleX(1); }
+
+.grid-projects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.card { position: relative; }
+.card--wide { grid-column: span 2; }
+
+/* animação de saída/entrada ao filtrar */
+.card.is-hidden {
+  display: none;
+}
+.card.is-filtering {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+.card__link { display: block; position: relative; overflow: hidden; }
+.card:hover .media img { transform: scale(1.05); }
+
+.card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: linear-gradient(to top, rgba(25,25,23,0.72) 0%, rgba(25,25,23,0.18) 45%, transparent 75%);
+  opacity: 0;
+  transition: opacity 0.55s var(--ease);
+  color: var(--white);
+}
+.card:hover .card__overlay,
+.card__link:focus-visible .card__overlay { opacity: 1; }
+
+.card__info { transform: translateY(12px); transition: transform 0.55s var(--ease-out); }
+.card:hover .card__info,
+.card__link:focus-visible .card__info { transform: none; }
+
+.card__category {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sand);
+  margin-bottom: 0.5rem;
+}
+.card__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.15rem, 1.8vw, 1.6rem);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+.card__year {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.72);
+}
+
+.card__plus {
+  flex-shrink: 0;
+  width: 44px; height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: 1.25rem;
+  transition: background-color 0.4s var(--ease), color 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.card:hover .card__plus { transform: rotate(90deg); }
+.card__plus:hover { background: var(--white); color: var(--graphite); }
+
+.projetos__empty {
+  margin-top: 3rem;
+  text-align: center;
+  color: var(--graphite-40);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   08. FILOSOFIA
+   ========================================================================== */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.pillar {
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  transition: border-color 0.5s var(--ease);
+}
+.pillar:hover { border-color: var(--sand); }
+
+.pillar__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  color: var(--sand);
+  margin-bottom: 1.25rem;
+}
+.pillar__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 1.3rem;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.9rem;
+}
+.pillar__text { font-size: 0.95rem; color: var(--graphite-70); }
+
+.quote {
+  max-width: 780px;
+  margin: clamp(4rem, 9vw, 7rem) auto 0;
+  text-align: center;
+}
+.quote p {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+  line-height: 1.45;
+  color: var(--graphite);
+}
+.quote cite {
+  display: block;
+  margin-top: 1.75rem;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--graphite-40);
+}
+
+/* ==========================================================================
+   09. CONTATO E FORMULÁRIO
+   ========================================================================== */
+.grid-2--contact { align-items: start; gap: clamp(3rem, 6vw, 5rem); }
+
+.contact-list {
+  margin-block: 2.75rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 1.35rem;
+}
+.contact-list li {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 1rem;
+  align-items: baseline;
+}
+.contact-list__label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--graphite-40);
+}
+.contact-list a { transition: color 0.3s var(--ease); }
+.contact-list a:hover { color: var(--sand); }
+
+.socials { display: flex; flex-wrap: wrap; gap: 1.75rem; }
+.socials a {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.4s var(--ease), color 0.3s var(--ease);
+}
+.socials a:hover { color: var(--sand); border-color: var(--sand); }
+
+/* --- Formulário --- */
+.form {
+  background: var(--off-white);
+  border: 1px solid var(--line);
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.form__row + .form__row { margin-top: 1.75rem; }
+.form__row--2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; }
+
+/* campo com label flutuante */
+.field { position: relative; }
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0.85rem 0 0.7rem;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 300;
+  color: var(--graphite);
+  transition: border-color 0.4s var(--ease);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field textarea { resize: vertical; min-height: 120px; line-height: 1.7; }
+
+.field select {
+  cursor: pointer;
+  /* seta customizada */
+  background-image: linear-gradient(45deg, transparent 50%, var(--graphite-40) 50%),
+                    linear-gradient(135deg, var(--graphite-40) 50%, transparent 50%);
+  background-position: calc(100% - 10px) 1.25rem, calc(100% - 5px) 1.25rem;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.field label {
+  position: absolute;
+  left: 0;
+  top: 0.85rem;
+  font-size: 0.98rem;
+  font-weight: 300;
+  color: var(--graphite-40);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 0.35s var(--ease), color 0.35s var(--ease);
+}
+
+/* sobe a label quando o campo está focado ou preenchido */
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:focus + label,
+.field textarea:not(:placeholder-shown) + label,
+.field select:focus + label,
+.field select:valid + label {
+  transform: translateY(-1.15rem) scale(0.72);
+  color: var(--sand);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: none;
+  border-bottom-color: var(--graphite);
+}
+
+.field__error {
+  display: block;
+  min-height: 1.1rem;
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  color: #B4564B;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+.field.has-error input,
+.field.has-error textarea,
+.field.has-error select { border-bottom-color: #B4564B; }
+.field.has-error .field__error { opacity: 1; }
+
+/* campo anti-spam invisível */
+.honeypot {
+  position: absolute !important;
+  left: -9999px;
+  opacity: 0;
+  height: 0;
+  width: 0;
+}
+
+.form__submit { margin-top: 2.25rem; width: 100%; justify-content: center; }
+.form__submit:disabled { opacity: 0.5; cursor: wait; }
+
+.form__feedback {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  min-height: 1.4rem;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.form__feedback.is-visible { opacity: 1; transform: none; }
+.form__feedback.is-success { color: #4A7C59; }
+.form__feedback.is-error { color: #B4564B; }
+
+/* ==========================================================================
+   10. RODAPÉ
+   ========================================================================== */
+.footer {
+  background: var(--graphite);
+  color: rgba(255,255,255,0.7);
+  padding-block: clamp(3.5rem, 7vw, 5rem) 2.25rem;
+}
+
+.footer__inner { display: grid; gap: 2.5rem; }
+
+.footer__brand { display: grid; gap: 0.45rem; }
+.footer__name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.footer__role,
+.footer__cau {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+
+.footer__nav { display: flex; flex-wrap: wrap; gap: 2rem; }
+.footer__nav a {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: color 0.3s var(--ease);
+}
+.footer__nav a:hover { color: var(--sand); }
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.45);
+}
+.footer__top {
+  font-family: var(--font-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color 0.3s var(--ease);
+}
+.footer__top:hover { color: var(--white); }
+
+/* --- Crédito do desenvolvedor (Prisma Code) ---
+   Só a marca, sem texto e sem movimento. Usa o bege-fio da paleta: destaca
+   sobre o grafite do rodapé sem brigar com a identidade do escritório.
+   O SVG herda essa cor por currentColor, então basta trocar a cor aqui. */
+.credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+/* o rótulo fica discreto de propósito: quem tem que puxar o olho é a marca */
+.credit__label {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.38);
+  transition: color 0.35s var(--ease);
+}
+
+.credit:hover .credit__label { color: rgba(255,255,255,0.62); }
+
+/* A logo original entra como MÁSCARA, não como imagem comum: o navegador
+   usa o recorte do PNG e pinta com background-color. Assim a forma é
+   exatamente a do arquivo e a cor é definida aqui — um único PNG branco
+   serve para bege, branco ou qualquer outro tom. */
+.credit__mark {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background-color: var(--sand);
+  -webkit-mask: url('../img/prismacode.png') no-repeat center / contain;
+          mask: url('../img/prismacode.png') no-repeat center / contain;
+  transition: background-color 0.35s var(--ease);
+}
+
+/* sonda de carregamento: nunca aparece */
+.credit__probe { display: none; }
+
+.credit:hover .credit__mark { background-color: var(--white); }
+
+
+/* ==========================================================================
+   11. RESPONSIVO
+   ========================================================================== */
+
+/* Notebooks menores */
+@media (max-width: 1080px) {
+  .nav__list { gap: 2rem; }
+  .pillars { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  :root { --gutter: 1.5rem; --header-h: 72px; }
+
+  .grid-projects { grid-template-columns: repeat(2, 1fr); }
+  .card--wide { grid-column: span 2; }
+
+  .grid-2 { grid-template-columns: 1fr; gap: 3rem; }
+  .sobre__media { max-width: 460px; }
+  .sobre__media::before { left: -1rem; top: 1rem; }
+
+  /* --- Menu mobile em tela cheia --- */
+  .burger { display: block; }
+
+  .nav {
+    position: fixed;
+    inset: 0;
+    background: var(--off-white);
+    color: var(--graphite);
+    display: grid;
+    place-items: center;
+    clip-path: circle(0% at calc(100% - 2.5rem) 2.5rem);
+    transition: clip-path 0.7s var(--ease-out);
+    z-index: 1000;
+  }
+  .nav.is-open { clip-path: circle(150% at calc(100% - 2.5rem) 2.5rem); }
+
+  .nav__list {
+    flex-direction: column;
+    align-items: center;
+    gap: 2.25rem;
+    text-align: center;
+  }
+  .nav__link { font-size: 1.35rem; letter-spacing: 0.14em; }
+
+  /* o hambúrguer fica escuro quando o menu está aberto */
+  body.is-locked .header { color: var(--graphite); }
+}
+
+/* Celulares */
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+
+  .grid-projects { grid-template-columns: 1fr; }
+  .card--wide { grid-column: span 1; }
+  .media--wide { aspect-ratio: 4 / 3; }
+
+  .pillars { grid-template-columns: 1fr; gap: 2.25rem; }
+
+  .form__row--2 { grid-template-columns: 1fr; gap: 1.75rem; }
+
+  .logo__divider,
+  .logo__role { display: none; }
+  .logo__name { font-size: 0.82rem; letter-spacing: 0.12em; }
+
+  .stats { gap: 1.75rem 2.5rem; }
+  .stats__item { flex: 1 1 40%; }
+
+  .contact-list li { grid-template-columns: 1fr; gap: 0.2rem; }
+
+  .hero__scroll { display: none; }
+
+  /* no mobile o overlay do card fica sempre visível (não há hover) */
+  .card__overlay { opacity: 1; background: linear-gradient(to top, rgba(25,25,23,0.75) 0%, rgba(25,25,23,0.05) 55%, transparent 80%); }
+  .card__info { transform: none; }
+
+}
+
+/* ==========================================================================
+   HERO EM TELAS VERTICAIS (celular e tablet em pe)
+
+   Renders de fachada sao panoramicos (~2:1). Ocupando uma tela vertical
+   inteira, o object-fit: cover corta a largura ate sobrar so um pedaco da
+   casa — medido: 72% cortado num celular de 414px, 64% num tablet em pe.
+   A condicao real nao e "tela estreita", e "tela mais alta que larga", por
+   isso a media query usa aspect-ratio e nao width: um celular deitado volta
+   a usar o hero de tela cheia, onde o render se encaixa quase perfeito.
+
+   Aqui a imagem deixa de ser fundo e vira uma faixa no topo, na proporcao
+   do proprio render, com o texto logo abaixo sobre o grafite.
+   ========================================================================== */
+@media (max-aspect-ratio: 5 / 4) {
+  .hero {
+    min-height: 0;
+    display: block;
+    background-color: var(--graphite);
+  }
+
+  .hero__media {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 2 / 1;
+    margin-top: var(--header-h);
+  }
+
+  .hero__overlay { display: none; }
+
+  .hero__content {
+    padding-top: 2.5rem;
+    padding-bottom: 3.25rem;
+  }
+
+  .hero__eyebrow { margin-bottom: 1.25rem; }
+  .hero .btn { margin-top: 2.25rem; }
+  .hero__scroll { display: none; }
+
+  /* aqui o texto fica sobre o grafite solido, fora da foto: ela volta ao
+     brilho original e o texto dispensa a sombra */
+  .hero__media img { filter: none; }
+  .hero__eyebrow,
+  .hero__title,
+  .hero__text { text-shadow: none; }
+}
+
+/* Acessibilidade: respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* Impressão */
+@media print {
+  .header, .nav, .burger, .hero__scroll, .progress-bar, .form { display: none !important; }
+  body { background: #fff; color: #000; }
+  .reveal { opacity: 1; transform: none; }
+}

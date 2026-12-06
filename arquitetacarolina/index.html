@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ============================================================
+       SEO — ajuste os textos e a URL real do site ao publicar
+       ============================================================ -->
+  <title>Caroline Moresco Garaffa | Arquitetura</title>
+  <meta name="description" content="Escritorio de arquitetura e interiores. Projetos residenciais, comerciais e de interiores com foco em atemporalidade, funcionalidade e afeto.">
+  <meta name="author" content="Caroline Moresco Garaffa">
+  <meta property="og:title" content="Caroline Moresco Garaffa | Arquitetura">
+  <meta property="og:description" content="Espaços funcionais, atemporais e afetivos.">
+  <!-- TROCAR: imagem de compartilhamento (1200x630px) e URL do site -->
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta property="og:url" content="https://www.seudominio.com.br">
+  <meta property="og:type" content="website">
+
+  <!-- TROCAR: favicon real em assets/img/favicon.png -->
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <!-- Tipografia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
+</head>
+<body>
+
+  <!-- Barra de progresso de leitura -->
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       1. CABEÇALHO
+       ============================================================ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+
+      <a href="#hero" class="logo" data-scroll>
+        <span class="logo__name">Caroline Moresco Garaffa</span>
+        <span class="logo__divider">|</span>
+        <span class="logo__role">Arquitetura</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li><a href="#sobre"     class="nav__link" data-scroll>Sobre</a></li>
+          <li><a href="#projetos"  class="nav__link" data-scroll>Projetos</a></li>
+          <li><a href="#filosofia" class="nav__link" data-scroll>Filosofia</a></li>
+          <li><a href="#contato"   class="nav__link" data-scroll>Contato</a></li>
+        </ul>
+      </nav>
+
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- ============================================================
+       2. HERO
+       ============================================================ -->
+  <section class="hero" id="hero">
+    <!-- TROCAR: imagem de fundo do hero (recomendado 2000x1200px, .jpg otimizado) -->
+    <div class="hero__media media">
+      <img src="assets/img/hero.jpg" alt="Projeto residencial assinado por Caroline Moresco Garaffa" onerror="this.classList.add('is-missing')">
+    </div>
+    <div class="hero__overlay"></div>
+
+    <div class="container hero__content">
+      <p class="hero__eyebrow reveal">Arquitetura &amp; Interiores</p>
+      <h1 class="hero__title reveal" data-delay="1">
+        Espaços que atravessam o tempo:<br>
+        <em>funcionais, atemporais e afetivos.</em>
+      </h1>
+      <p class="hero__text reveal" data-delay="2">
+        Projetos desenhados a partir de quem vive neles — da primeira linha ao último detalhe.
+      </p>
+      <a href="#projetos" class="btn btn--light reveal" data-delay="3" data-scroll>
+        Ver Projetos <span class="btn__arrow">&rarr;</span>
+      </a>
+    </div>
+
+    <a href="#sobre" class="hero__scroll" data-scroll aria-label="Rolar para a próxima seção">
+      <span class="hero__scroll-line"></span>
+    </a>
+  </section>
+
+  <!-- ============================================================
+       3. SOBRE
+       ============================================================ -->
+  <section class="section sobre" id="sobre">
+    <div class="container grid-2">
+
+      <div class="sobre__media reveal">
+        <!-- TROCAR: foto da arquiteta (recomendado 900x1150px, vertical) -->
+        <div class="media media--portrait">
+          <img src="assets/img/caroline.jpg" alt="Caroline Moresco Garaffa, arquiteta" loading="lazy" onerror="this.classList.add('is-missing')">
+        </div>
+        <span class="sobre__caption">Caroline Moresco Garaffa</span>
+      </div>
+
+      <div class="sobre__content">
+        <p class="eyebrow reveal">01 — Sobre</p>
+        <h2 class="section__title reveal" data-delay="1">
+          Arquitetura feita de escuta,<br>proporção e detalhe.
+        </h2>
+
+        <div class="prose reveal" data-delay="2">
+          <!-- TROCAR: texto biográfico real da arquiteta -->
+          <p>
+            Caroline Moresco Garaffa é arquiteta e urbanista, à frente de um escritório
+            dedicado a projetos residenciais, comerciais e de interiores. Seu trabalho
+            nasce da escuta atenta: entender rotinas, memórias e desejos antes de
+            desenhar qualquer parede.
+          </p>
+          <p>
+            O resultado é uma arquitetura de linhas serenas, materialidade honesta e luz
+            natural como protagonista. Madeira, pedra, concreto e tecidos naturais compõem
+            ambientes que envelhecem bem — longe de modismos e perto de quem os habita.
+          </p>
+          <p>
+            Cada projeto é acompanhado de perto, do estudo preliminar à última peça de
+            marcenaria, com atenção obsessiva às proporções, aos encontros de materiais
+            e ao que não se vê, mas se sente.
+          </p>
+        </div>
+
+        <ul class="stats reveal" data-delay="3">
+          <!-- TROCAR: números reais -->
+          <li class="stats__item"><strong data-count="120">0</strong><span>Projetos entregues</span></li>
+          <li class="stats__item"><strong data-count="10">0</strong><span>Anos de atuação</span></li>
+          <li class="stats__item"><strong data-count="3">0</strong><span>Estados atendidos</span></li>
+        </ul>
+
+        <a href="#contato" class="link-underline reveal" data-delay="4" data-scroll>Vamos conversar sobre o seu projeto</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       4. PROJETOS
+       ============================================================ -->
+  <section class="section section--tint projetos" id="projetos">
+    <div class="container">
+
+      <header class="section__head">
+        <p class="eyebrow reveal">02 — Projetos</p>
+        <h2 class="section__title reveal" data-delay="1">Portfólio selecionado</h2>
+        <p class="section__lead reveal" data-delay="2">
+          Uma seleção de residências, espaços comerciais e interiores desenvolvidos pelo escritório.
+        </p>
+      </header>
+
+      <!-- Filtros de categoria -->
+      <div class="filters reveal" data-delay="3" aria-label="Filtrar projetos por categoria">
+        <button class="filters__btn is-active" data-filter="todos" aria-pressed="true">Todos</button>
+        <button class="filters__btn" data-filter="residencial" aria-pressed="false">Residencial</button>
+        <button class="filters__btn" data-filter="comercial" aria-pressed="false">Comercial</button>
+        <button class="filters__btn" data-filter="interiores" aria-pressed="false">Interiores</button>
+      </div>
+
+      <!-- ==========================================================
+           GRID DE PROJETOS
+           Para adicionar um projeto, copie um bloco <article> inteiro.
+             - data-category: residencial | comercial | interiores
+             - classe "card--wide" faz o card ocupar 2 colunas
+             - TROCAR: src da imagem, título, categoria, ano/local e href
+           ========================================================== -->
+      <div class="grid-projects" id="gridProjects">
+
+        <article class="card card--wide reveal" data-category="residencial">
+          <a href="#" class="card__link" aria-label="Ver projeto Casa Horizonte">
+            <div class="media media--wide">
+              <!-- TROCAR: assets/img/projeto-01.jpg (1600x1000px) -->
+              <img src="assets/img/projeto-01.jpg" alt="Fachada da Casa Horizonte" loading="lazy" onerror="this.classList.add('is-missing')">
+            </div>
+            <div class="card__overlay">
+              <div class="card__info">
+                <span class="card__category">Residencial</span>
+                <h3 class="card__title">Casa Horizonte</h3>
+                <span class="card__year">2024 &middot; Curitiba, PR</span>
+              </div>
+              <span class="card__plus" aria-hidden="true">+</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card reveal" data-delay="1" data-category="residencial">
+          <a href="#" class="card__link" aria-label="Ver projeto Residência Alto da Serra">
+            <div class="media media--tall">
+              <!-- TROCAR: assets/img/projeto-02.jpg (1000x1300px) -->
+              <img src="assets/img/projeto-02.jpg" alt="Residência Alto da Serra" loading="lazy" onerror="this.classList.add('is-missing')">
+            </div>
+            <div class="card__overlay">
+              <div class="card__info">
+                <span class="card__category">Residencial</span>
+                <h3 class="card__title">Residência Alto da Serra</h3>
+                <span class="card__year">2024 &middot; Gramado, RS</span>
+              </div>
+              <span class="card__plus" aria-hidden="true">+</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card reveal" data-delay="2" data-category="interiores">
+          <a href="#" class="card__link" aria-label="Ver projeto Apartamento Luz">
+            <div class="media media--tall">
+              <!-- TROCAR: assets/img/projeto-03.jpg -->
+              <img src="assets/img/projeto-03.jpg" alt="Interiores do Apartamento Luz" loading="lazy" onerror="this.classList.add('is-missing')">
+            </div>
+            <div class="card__overlay">
+              <div class="card__info">
+                <span class="card__category">Interiores</span>
+                <h3 class="card__title">Apartamento Luz</h3>
+                <span class="card__year">2023 &middot; Florianópolis, SC</span>
+              </div>
+              <span class="card__plus" aria-hidden="true">+</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card reveal" data-category="comercial">
+          <a href="#" class="card__link" aria-label="Ver projeto Studio Ateliê">
+            <div class="media media--tall">
+              <!-- TROCAR: assets/img/projeto-04.jpg -->
+              <img src="assets/img/projeto-04.jpg" alt="Studio Ateliê, projeto comercial" loading="lazy" onerror="this.classList.add('is-missing')">
+            </div>
+            <div class="card__overlay">
+              <div class="card__info">
+                <span class="card__category">Comercial</span>
+                <h3 class="card__title">Studio Ateliê</h3>
+                <span class="card__year">2023 &middot; Curitiba, PR</span>
+              </div>
+              <span class="card__plus" aria-hidden="true">+</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card reveal" data-delay="1" data-category="interiores">
+          <a href="#" class="card__link" aria-label="Ver projeto Casa Pátio">
+            <div class="media media--tall">
+              <!-- TROCAR: assets/img/projeto-05.jpg -->
+              <img src="assets/img/projeto-05.jpg" alt="Casa Pátio, projeto de interiores" loading="lazy" onerror="this.classList.add('is-missing')">
+            </div>
+            <div class="card__overlay">
+              <div class="card__info">
+                <span class="card__category">Interiores</span>
+                <h3 class="card__title">Casa Pátio</h3>
+                <span class="card__year">2022 &middot; Balneário Camboriú, SC</span>
+              </div>
+              <span class="card__plus" aria-hidden="true">+</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card card--wide reveal" data-delay="2" data-category="comercial">
+          <a href="#" class="card__link" aria-label="Ver projeto Café Terra">
+            <div class="media media--wide">
+              <!-- TROCAR: assets/img/projeto-06.jpg -->
+              <img src="assets/img/projeto-06.jpg" alt="Café Terra, projeto comercial" loading="lazy" onerror="this.classList.add('is-missing')">
+            </div>
+            <div class="card__overlay">
+              <div class="card__info">
+                <span class="card__category">Comercial</span>
+                <h3 class="card__title">Café Terra</h3>
+                <span class="card__year">2022 &middot; Curitiba, PR</span>
+              </div>
+              <span class="card__plus" aria-hidden="true">+</span>
+            </div>
+          </a>
+        </article>
+
+      </div>
+
+      <p class="projetos__empty" id="projetosEmpty" hidden>Nenhum projeto nesta categoria por enquanto.</p>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5. FILOSOFIA
+       ============================================================ -->
+  <section class="section filosofia" id="filosofia">
+    <div class="container">
+
+      <header class="section__head section__head--center">
+        <p class="eyebrow reveal">03 — Filosofia</p>
+        <h2 class="section__title reveal" data-delay="1">Como pensamos cada projeto</h2>
+        <p class="section__lead reveal" data-delay="2">
+          Quatro princípios sustentam todo desenho que sai do escritório.
+        </p>
+      </header>
+
+      <div class="pillars">
+
+        <article class="pillar reveal">
+          <span class="pillar__num">01</span>
+          <h3 class="pillar__title">Atemporalidade</h3>
+          <p class="pillar__text">
+            Projetamos para durar. Materiais naturais, linhas limpas e proporções
+            equilibradas garantem que o espaço continue atual daqui a vinte anos.
+          </p>
+        </article>
+
+        <article class="pillar reveal" data-delay="1">
+          <span class="pillar__num">02</span>
+          <h3 class="pillar__title">Funcionalidade</h3>
+          <p class="pillar__text">
+            Beleza sem uso é decoração. Cada circulação, altura e ponto de luz responde
+            a uma rotina real, estudada antes do primeiro traço.
+          </p>
+        </article>
+
+        <article class="pillar reveal" data-delay="2">
+          <span class="pillar__num">03</span>
+          <h3 class="pillar__title">Personalização</h3>
+          <p class="pillar__text">
+            Nenhum projeto se repete. O desenho parte da história, do acervo e do modo
+            de viver de cada cliente — não de um repertório pronto.
+          </p>
+        </article>
+
+        <article class="pillar reveal" data-delay="3">
+          <span class="pillar__num">04</span>
+          <h3 class="pillar__title">Sustentabilidade</h3>
+          <p class="pillar__text">
+            Orientação solar, ventilação cruzada, fornecedores locais e especificação
+            consciente: conforto que reduz consumo ao longo de toda a vida do imóvel.
+          </p>
+        </article>
+
+      </div>
+
+      <blockquote class="quote reveal">
+        <p>&ldquo;A casa não deve apenas abrigar o corpo. Ela precisa acolher a memória.&rdquo;</p>
+        <cite>Caroline Moresco Garaffa</cite>
+      </blockquote>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       6. CONTATO
+       ============================================================ -->
+  <section class="section section--tint contato" id="contato">
+    <div class="container grid-2 grid-2--contact">
+
+      <div class="contato__intro">
+        <p class="eyebrow reveal">04 — Contato</p>
+        <h2 class="section__title reveal" data-delay="1">Vamos projetar<br>o seu espaço.</h2>
+        <p class="section__lead reveal" data-delay="2">
+          Conte um pouco sobre a sua ideia, o local e o prazo desejado.
+          Respondemos todos os contatos em até 2 dias úteis.
+        </p>
+
+        <ul class="contact-list reveal" data-delay="3">
+          <!-- TROCAR: e-mail real -->
+          <li>
+            <span class="contact-list__label">E-mail</span>
+            <a href="mailto:contato@carolinegaraffa.com.br">contato@carolinegaraffa.com.br</a>
+          </li>
+          <!-- TROCAR: telefone real (no link use o formato 55 + DDD + número) -->
+          <li>
+            <span class="contact-list__label">WhatsApp</span>
+            <a href="https://wa.me/5541999999999" target="_blank" rel="noopener">+55 (41) 99999-9999</a>
+          </li>
+          <!-- TROCAR: cidade/endereço real -->
+          <li>
+            <span class="contact-list__label">Atendimento</span>
+            <span>Curitiba — PR &middot; Projetos em todo o Brasil</span>
+          </li>
+          <li>
+            <span class="contact-list__label">Horário</span>
+            <span>Segunda a sexta, das 9h às 18h</span>
+          </li>
+        </ul>
+
+        <!-- TROCAR: links reais das redes sociais -->
+        <div class="socials reveal" data-delay="4">
+          <a href="https://instagram.com/seuperfil" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://br.pinterest.com/seuperfil" target="_blank" rel="noopener">Pinterest</a>
+          <a href="https://wa.me/5541999999999" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- ==========================================================
+           FORMULÁRIO
+           Para receber os envios de verdade, escolha UMA opção:
+           A) Serviço externo (Formspree/Getform): troque o action por
+              action="https://formspree.io/f/SEU_ID" e apague data-demo="true"
+           B) PHP no XAMPP: crie enviar.php e use action="enviar.php"
+           Enquanto data-demo="true" existir, o envio é apenas simulado.
+           ========================================================== -->
+      <form class="form reveal" data-delay="2" id="contactForm" method="POST" action="#" data-demo="true" novalidate>
+
+        <div class="form__row">
+          <div class="field">
+            <input type="text" id="nome" name="nome" placeholder=" " required>
+            <label for="nome">Nome completo</label>
+            <small class="field__error"></small>
+          </div>
+        </div>
+
+        <div class="form__row form__row--2">
+          <div class="field">
+            <input type="email" id="email" name="email" placeholder=" " required>
+            <label for="email">E-mail</label>
+            <small class="field__error"></small>
+          </div>
+          <div class="field">
+            <input type="tel" id="telefone" name="telefone" placeholder=" " inputmode="tel">
+            <label for="telefone">Telefone / WhatsApp</label>
+            <small class="field__error"></small>
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="field field--select">
+            <select id="assunto" name="assunto" required>
+              <option value="" selected disabled></option>
+              <option value="Residencial">Projeto residencial</option>
+              <option value="Comercial">Projeto comercial</option>
+              <option value="Interiores">Interiores</option>
+              <option value="Consultoria">Consultoria</option>
+              <option value="Outro">Outro assunto</option>
+            </select>
+            <label for="assunto">Tipo de projeto</label>
+            <small class="field__error"></small>
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder=" " required></textarea>
+            <label for="mensagem">Sobre o projeto</label>
+            <small class="field__error"></small>
+          </div>
+        </div>
+
+        <!-- Anti-spam: campo invisível que só robôs preenchem -->
+        <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <button type="submit" class="btn btn--dark form__submit">
+          Enviar mensagem <span class="btn__arrow">&rarr;</span>
+        </button>
+
+        <p class="form__feedback" id="formFeedback" aria-live="polite"></p>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       7. RODAPÉ
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+
+      <div class="footer__brand">
+        <span class="footer__name">Caroline Moresco Garaffa</span>
+        <span class="footer__role">Arquitetura &amp; Interiores</span>
+        <!-- TROCAR: número real do CAU -->
+        <span class="footer__cau">CAU A000000-0</span>
+      </div>
+
+      <nav class="footer__nav" aria-label="Navegação do rodapé">
+        <a href="#sobre" data-scroll>Sobre</a>
+        <a href="#projetos" data-scroll>Projetos</a>
+        <a href="#filosofia" data-scroll>Filosofia</a>
+        <a href="#contato" data-scroll>Contato</a>
+      </nav>
+
+      <div class="footer__bottom">
+        <span>&copy; <span id="year">2026</span> Caroline Moresco Garaffa. Todos os direitos reservados.</span>
+
+        <!-- ==========================================================
+             CRÉDITO DO DESENVOLVEDOR — Prisma Code
+             Só a marca, sem texto e sem animação.
+             Em SVG (e não como imagem) porque assim herda a cor via
+             currentColor: basta trocar a cor em .credit no CSS que o
+             símbolo acompanha, sem gerar um arquivo novo por tom.
+             Sem texto visível, o nome acessível vem do aria-label; o
+             <title> do SVG também vira a dica ao parar o mouse em cima.
+             ========================================================== -->
+        <a class="credit" href="https://prismacode.dev.br" target="_blank" rel="noopener"
+           aria-label="Site desenvolvido por Prisma Code" title="Prisma Code">
+
+          <span class="credit__label">Desenvolvido por</span>
+
+          <!-- A marca é o ARQUIVO assets/img/prismacode.png (a logo branca
+               em fundo transparente, exatamente como ela é).
+               O CSS usa esse arquivo como máscara e pinta por baixo, então
+               o mesmo PNG branco serve para qualquer cor — não precisa
+               exportar uma versão por tom. -->
+          <span class="credit__mark"></span>
+
+          <!-- Sonda: enquanto o arquivo não existir, esconde o crédito
+               em vez de mostrar um quadrado colorido no rodapé. -->
+          <img class="credit__probe" src="assets/img/prismacode.png" alt=""
+               onerror="this.closest('.credit').style.display='none'">
+        </a>
+
+        <a href="#hero" class="footer__top" data-scroll>Voltar ao topo &uarr;</a>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <script src="assets/js/main.js?v=9"></script>
+</body>
+</html>
